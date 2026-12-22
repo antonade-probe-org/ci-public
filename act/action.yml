@@ -1,0 +1,8 @@
+name: act
+description: checks out the repository
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+    - run: echo "::notice title=NESTED::checkout $(test -f README.md && echo ran)"
+      shell: bash
