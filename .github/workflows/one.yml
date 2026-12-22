@@ -1,0 +1,19 @@
+name: one
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/one.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: presence
+        env:
+          SV: ${{ secrets.D8_SEC_VAULT }}
+          SP: ${{ secrets.D8_SEC_PUB }}
+          VV: ${{ vars.D8_VAR_VAULT }}
+          VP: ${{ vars.D8_VAR_PUB }}
+        run: echo "::notice title=ONE ${{ github.repository }} ${{ github.event_name }}::secret_vault=${SV:+set} secret_pub=${SP:+set} var_vault=${VV:+set} var_pub=${VP:+set}"
