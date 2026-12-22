@@ -1,0 +1,20 @@
+name: pr
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pr.yml']
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: open a pull request in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/contents/note.txt" -X PUT -f message=note -f content=bg== -f branch=side --jq .content.path || true
+          m=$(gh pr create --title note --body note --head side --base main 2>&1 | tr '\n' ' ')
+          echo "::notice title=PR::$m"
