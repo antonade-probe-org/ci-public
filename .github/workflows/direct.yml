@@ -1,0 +1,13 @@
+name: direct
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/direct.yml']
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "::notice title=DIRECT::checkout ran"
