@@ -39,3 +39,4 @@ jobs:
   called:
     uses: antonade-probe-org/ci-vault/.github/workflows/re.yml@main
     secrets: inherit
+# 2
