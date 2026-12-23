@@ -1,0 +1,13 @@
+name: layer
+on:
+  push:
+    branches: [main]
+    paths: ['layer/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice title=layer::ran on $GITHUB_EVENT_NAME by $GITHUB_ACTOR"
